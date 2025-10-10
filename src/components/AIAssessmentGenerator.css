@@ -1,0 +1,462 @@
+/* src/components/AIAssessmentGenerator.css */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+.ai-generator-container {
+  display: flex;
+  min-height: 100vh;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #f8f9fb;
+}
+
+/* Left Sidebar */
+.ai-generator-sidebar {
+  width: 280px;
+  background: #1e293b;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease;
+}
+
+.ai-generator-sidebar.collapsed {
+  width: 80px;
+}
+
+.ai-generator-sidebar-header {
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #334155;
+}
+
+.ai-generator-sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ai-generator-logo-img {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.ai-generator-logo-text {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #f1f5f9;
+  letter-spacing: 0.05em;
+}
+
+.ai-generator-sidebar-toggle {
+  background: none;
+  border: none;
+  color: #64748b;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.ai-generator-sidebar-toggle:hover {
+  background: #334155;
+  color: #f1f5f9;
+}
+
+/* Search Bar in Sidebar */
+.ai-generator-search-container {
+  padding: 0 1.5rem 1rem 1.5rem;
+  border-bottom: 1px solid #334155;
+}
+
+.ai-generator-search-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.ai-generator-search-icon {
+  position: absolute;
+  left: 12px;
+  color: #64748b;
+  z-index: 2;
+}
+
+.ai-generator-search-input {
+  width: 100%;
+  padding: 0.75rem 0.75rem 0.75rem 2.5rem;
+  background: #334155;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  color: #f1f5f9;
+  font-size: 0.9rem;
+  outline: none;
+  transition: all 0.2s;
+}
+
+.ai-generator-search-input::placeholder {
+  color: #64748b;
+}
+
+.ai-generator-search-input:focus {
+  border-color: #4f46e5;
+  background: #1e293b;
+}
+
+/* Sidebar Navigation */
+.ai-generator-sidebar-nav {
+  flex: 1;
+  padding: 1rem 0 0 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ai-generator-nav-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1.5rem;
+  background: none;
+  border: none;
+  color: #cbd5e1;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: left;
+}
+
+.ai-generator-nav-item:hover {
+  background: #334155;
+  color: #f1f5f9;
+}
+
+/* Active state for AI Assessment menu item */
+.ai-generator-nav-item.active {
+  background: #475569;
+  color: #f1f5f9;
+  font-weight: 500;
+}
+
+.ai-generator-nav-icon {
+  min-width: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ai-generator-nav-text {
+  font-weight: 400;
+}
+
+/* Sidebar User Section */
+.ai-generator-sidebar-user {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid #334155;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: auto;
+}
+
+.ai-generator-user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #8b5cf6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: white;
+}
+
+.ai-generator-user-info .ai-generator-user-name {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #f1f5f9;
+}
+
+/* Main Content */
+.ai-generator-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  overflow-y: auto;
+}
+
+.ai-generator-content {
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Header Section */
+.ai-generator-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.ai-generator-icon {
+  background: #f59e0b;
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem auto;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+}
+
+.ai-generator-star-icon {
+  color: white;
+  width: 32px;
+  height: 32px;
+}
+
+.ai-generator-title {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 1rem;
+}
+
+.ai-generator-subtitle {
+  font-size: 1.125rem;
+  color: #6b7280;
+  max-width: 500px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Form Card */
+.ai-generator-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 2.5rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  width: 100%;
+  max-width: 500px;
+}
+
+.ai-generator-card-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1e293b;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+/* Form */
+.ai-generator-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.ai-generator-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.ai-generator-label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 0.5rem;
+}
+
+.ai-generator-input,
+.ai-generator-select {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: #1f2937;
+  background: #ffffff;
+  transition: all 0.2s;
+  outline: none;
+  font-family: inherit;
+}
+
+.ai-generator-input::placeholder {
+  color: #9ca3af;
+}
+
+.ai-generator-input:focus,
+.ai-generator-select:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.ai-generator-select {
+  cursor: pointer;
+}
+
+.ai-generator-select option {
+  padding: 0.5rem;
+}
+
+.ai-generator-input:disabled,
+.ai-generator-select:disabled {
+  background-color: #f3f4f6;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.ai-generator-hint {
+  font-size: 0.85rem;
+  color: #6b7280;
+  margin-top: 0.5rem;
+}
+
+/* Submit Button */
+.ai-generator-submit-btn {
+  width: 100%;
+  background: #9ca3af;
+  color: white;
+  border: none;
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-top: 0.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.ai-generator-submit-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.6s;
+}
+
+.ai-generator-submit-btn:hover:not(:disabled) {
+  background: #6b7280;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(156, 163, 175, 0.3);
+}
+
+.ai-generator-submit-btn:hover:not(:disabled)::before {
+  left: 100%;
+}
+
+.ai-generator-submit-btn:disabled {
+  background: #d1d5db;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.ai-generator-submit-btn:disabled::before {
+  display: none;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .ai-generator-sidebar {
+    width: 80px;
+  }
+  
+  .ai-generator-logo-text,
+  .ai-generator-nav-text {
+    display: none;
+  }
+  
+  .ai-generator-search-container {
+    display: none;
+  }
+  
+  .ai-generator-main {
+    padding: 1rem;
+  }
+  
+  .ai-generator-header {
+    margin-bottom: 2rem;
+  }
+  
+  .ai-generator-title {
+    font-size: 1.875rem;
+  }
+  
+  .ai-generator-subtitle {
+    font-size: 1rem;
+  }
+  
+  .ai-generator-card {
+    padding: 2rem 1.5rem;
+  }
+  
+  .ai-generator-form {
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .ai-generator-main {
+    padding: 0.5rem;
+  }
+  
+  .ai-generator-content {
+    max-width: 100%;
+  }
+  
+  .ai-generator-header {
+    margin-bottom: 1.5rem;
+  }
+  
+  .ai-generator-title {
+    font-size: 1.5rem;
+  }
+  
+  .ai-generator-subtitle {
+    font-size: 0.9rem;
+  }
+  
+  .ai-generator-card {
+    padding: 1.5rem 1rem;
+    border-radius: 12px;
+  }
+  
+  .ai-generator-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+  }
+  
+  .ai-generator-star-icon {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+/* Loading Animation */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.ai-generator-submit-btn:disabled {
+  animation: pulse 2s ease-in-out infinite;
+}
