@@ -1,11 +1,14 @@
 // components/sections/CertificationSection.jsx
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import './CertificationSection.css';
+
 
 // Import certificate image
 import Certificate from '../../assets/Certificate.jpg';
 
 const CertificationSection = () => {
+  const navigate = useNavigate();
   const benefits = [
     {
       title: "Industry-Recognized",
@@ -23,6 +26,14 @@ const CertificationSection = () => {
       icon: "👤"
     }
   ];
+    // Handle Get Certified button click
+  const handleGetCertified = () => {
+    // Navigate to login page
+    navigate('/login');
+    
+    // Alternative: If you prefer to use window.location
+    // window.location.href = '/login';
+  };
 
   return (
     <section className="certification-section">
@@ -62,7 +73,7 @@ const CertificationSection = () => {
         </div>
         
         <div className="certification-cta">
-          <button className="get-certified-btn">Get Certified Today</button>
+          <button className="get-certified-btn" onClick={handleGetCertified}>Get Certified Today</button>
         </div>
       </div>
     </section>

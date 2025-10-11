@@ -1,8 +1,10 @@
 // components/sections/HeroSection.jsx
 import React, { useState, useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import './HeroSection.css';
 
 const HeroSection = () => {
+  const navigate = useNavigate();
   const sentences = [
     "Get started with your immersive learning journey now!",
     "Access cutting-edge training solutions and personalized learning experiences.",
@@ -120,6 +122,14 @@ const HeroSection = () => {
     setTimeout(() => animateCounter('instructors', 100, 1200), 600);
     setTimeout(() => animateCounter('successRate', 95, 1800), 800);
   };
+    // Handle Get Certified button click
+  const handleGetCertified = () => {
+    // Navigate to login page
+    navigate('/login');
+    
+    // Alternative: If you prefer to use window.location
+    // window.location.href = '/login';
+  };
 
   return (
     <section className="hero-section">
@@ -145,7 +155,7 @@ const HeroSection = () => {
               
             </p>
           </div>
-          <button className="cta-button">Get Started</button>
+          <button className="cta-button" onClick={handleGetCertified}>Get Started</button>
         </div>
 
         {/* Elegant Statistics Section - Reduced Font Sizes */}

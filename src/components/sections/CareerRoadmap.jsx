@@ -1,5 +1,6 @@
 // components/sections/CareerRoadmap.jsx
 import React, { useState, useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import './CareerRoadmap.css';
 
 // Import images from assets folder
@@ -10,6 +11,7 @@ import ProjectAccelerator from '../../assets/ProjectAccelerator.png';
 import CareerLaunchPad from '../../assets/CareerLaunchPad.png';
 
 const CareerRoadmap = () => {
+  const navigate = useNavigate();
   const [flippedCards, setFlippedCards] = useState(new Set());
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef(null);
@@ -51,6 +53,14 @@ const CareerRoadmap = () => {
       gradient: "linear-gradient(135deg, #fa709a 0%, #fee140 100%)"
     }
   ];
+    // Handle Get Certified button click
+  const handleGetCertified = () => {
+    // Navigate to login page
+    navigate('/login');
+    
+    // Alternative: If you prefer to use window.location
+    // window.location.href = '/login';
+  };
 
   // Intersection Observer for section animation
   useEffect(() => {
@@ -172,7 +182,7 @@ const CareerRoadmap = () => {
         </div>
         
         <div className={`roadmap-cta ${isVisible ? 'animate-in' : ''}`}>
-          <button className="start-journey-btn">Start Your Journey</button>
+          <button className="start-journey-btn" onClick={handleGetCertified}>Start Your Journey</button>
           <p className="cta-subtitle">Join 50,000+ successful students</p>
         </div>
       </div>
