@@ -2,29 +2,33 @@ const express = require('express');
 const cors = require('cors');
 
 const app = express();
-const PORT = 5000;
+const PORT = process.env.PORT || 5000; // ✅ Dynamic port for Render
 
-// Middleware
-app.use(cors());
+// ✅ Middleware
+app.use(cors({
+  origin: '*', // allow Netlify frontend to connect
+  methods: ['GET', 'POST'],
+  allowedHeaders: ['Content-Type']
+}));
 app.use(express.json());
 
-// Store OTPs temporarily
+// ✅ In-memory OTP store
 const otpStore = new Map();
 
-// Generate 6-digit OTP
+// ✅ Helper function: Generate 6-digit OTP
 const generateOTP = () => {
   return Math.floor(100000 + Math.random() * 900000).toString();
 };
 
-// Test route
+// ✅ Root route (test)
 app.get('/', (req, res) => {
   res.json({ 
-    message: '✅ Sepnoty OTP Server Running!',
+    message: '✅ Sepnoty OTP Server Running on Render!',
     status: 'Demo Mode - No email needed'
   });
 });
 
-// Send OTP Route - DEMO VERSION
+// ✅ Send OTP Route (Demo Mode)
 app.post('/api/send-otp', async (req, res) => {
   try {
     const { email } = req.body;
@@ -40,13 +44,13 @@ app.post('/api/send-otp', async (req, res) => {
     // Generate OTP
     const otp = generateOTP();
     
-    // Store OTP with 5 minute expiry
+    // Store OTP with 5-minute expiry
     otpStore.set(email, {
       otp: otp,
       expires: Date.now() + 5 * 60 * 1000
     });
 
-    // DEMO MODE - Show in console
+    // Log OTP (demo only)
     console.log(`🎯 OTP for ${email}: ${otp}`);
     console.log(`⏰ Valid for 5 minutes`);
 
@@ -54,12 +58,12 @@ app.post('/api/send-otp', async (req, res) => {
     setTimeout(() => {
       res.json({
         success: true,
-        message: `OTP sent successfully! Your OTP is: ${otp}`
+        message: `OTP sent successfully! (Demo Mode) Your OTP is: ${otp}`
       });
     }, 1000);
 
   } catch (error) {
-    console.error('❌ Error:', error);
+    console.error('❌ Error sending OTP:', error);
     res.status(500).json({
       success: false,
       message: 'Server error'
@@ -67,7 +71,7 @@ app.post('/api/send-otp', async (req, res) => {
   }
 });
 
-// Verify OTP Route
+// ✅ Verify OTP Route
 app.post('/api/verify-otp', (req, res) => {
   try {
     const { email, otp } = req.body;
@@ -114,7 +118,7 @@ app.post('/api/verify-otp', (req, res) => {
     });
 
   } catch (error) {
-    console.error('❌ Verify error:', error);
+    console.error('❌ Verification error:', error);
     res.status(500).json({
       success: false,
       message: 'Verification failed'
@@ -122,9 +126,9 @@ app.post('/api/verify-otp', (req, res) => {
   }
 });
 
-// Start server
+// ✅ Start the server
 app.listen(PORT, () => {
-  console.log(`🚀 Server: http://localhost:${PORT}`);
-  console.log(`🎯 Demo Mode: OTPs shown in console`);
-  console.log(`📱 Ready for login testing!`);
+  console.log(`🚀 Server is running on port ${PORT}`);
+  console.log(`🌍 Health check: http://localhost:${PORT}/`);
+  console.log(`📱 Demo mode active – OTPs will appear in console`);
 });
