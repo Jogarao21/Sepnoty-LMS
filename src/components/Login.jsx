@@ -4,101 +4,68 @@ import SepnotyLogo from '../assets/SepnotyLogo.jpg';
 
 const Login = () => {
   const [email, setEmail] = useState('');
-  const [otp, setOtp] = useState('');
-  const [isOTPSent, setIsOTPSent] = useState(false);
+  const [password, setPassword] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [message, setMessage] = useState('');
 
-  const handleSendOTP = async () => {
+  // Demo credentials for testing
+  const demoCredentials = {
+    email: 'student@sepnoty.com',
+    password: '123456'
+  };
+
+  const handleLogin = async () => {
+    // Basic validation
     if (!email) {
       setMessage('Please enter your email');
       return;
     }
 
-    setIsLoading(true);
-    setMessage('');
-
-    try {
-      const response = await fetch('http://localhost:5000/api/send-otp', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ email }),
-      });
-
-      const data = await response.json();
-
-      // UPDATED: Show OTP from backend in message (for demo mode)
-      if (data.success) {
-        setIsOTPSent(true);
-        // Show the actual OTP in the message (for demo/server console mode)
-        setMessage(
-          data.message || 'OTP sent successfully! Check your email.'
-        );
-      } else {
-        setMessage(data.message || 'Failed to send OTP');
-      }
-    } catch (error) {
-      setMessage('Network error. Please try again.');
-      console.error('Error:', error);
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  const handleVerifyOTP = async () => {
-    if (!otp) {
-      setMessage('Please enter the OTP');
+    if (!password) {
+      setMessage('Please enter your password');
       return;
     }
 
     setIsLoading(true);
     setMessage('');
 
-    try {
-      const response = await fetch('http://localhost:5000/api/verify-otp', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ email, otp }),
-      });
-
-      const data = await response.json();
-
-      if (data.success) {
-        // UPDATED: Store user data for dashboard
+    // Simulate loading delay for better UX
+    setTimeout(() => {
+      // Simple authentication check (for demo purposes)
+      if (email === demoCredentials.email && password === demoCredentials.password) {
+        // Store user data for dashboard
         const userData = {
           email: email,
-          name: email.split('@')[0], // Use email prefix as name
+          name: 'Jogarao Kappa', // You can extract from email or use full name
           loginTime: new Date().toISOString()
         };
         localStorage.setItem('userData', JSON.stringify(userData));
         
-        setMessage('Login successful!');
+        setMessage('Login successful! Redirecting...');
         setTimeout(() => {
           window.location.href = '/dashboard';
         }, 1000);
       } else {
-        setMessage(data.message || 'Invalid OTP');
+        setMessage('Invalid email or password. Try: student@sepnoty.com / 123456');
       }
-    } catch (error) {
-      setMessage('Network error. Please try again.');
-      console.error('Error:', error);
-    } finally {
       setIsLoading(false);
+    }, 1500);
+  };
+
+  const handleKeyPress = (e) => {
+    if (e.key === 'Enter') {
+      handleLogin();
     }
   };
 
-  const handleResendOTP = () => {
-    setIsOTPSent(false);
-    setOtp('');
-    setMessage('');
+  const handleCreateAccountClick = () => {
+    alert('Signup feature coming soon! Please use demo login for now.');
   };
 
-  const handleCreateAccountClick = () => {
-    window.location.href = '/signup';
+  const handleQuickLogin = () => {
+    setEmail(demoCredentials.email);
+    setPassword(demoCredentials.password);
+    setMessage('Demo credentials loaded! Click Login to continue.');
   };
 
   return (
@@ -112,66 +79,60 @@ const Login = () => {
         <h1>Welcome back!</h1>
         <p>Login to continue learning</p>
 
+        {/* Demo credentials helper */}
+        <div className="demo-hint">
+          <small>
+            <strong>Demo Login:</strong> student@sepnoty.com / 123456
+            <br />
+            <button className="quick-demo-btn" onClick={handleQuickLogin}>
+              Quick Demo Login
+            </button>
+          </small>
+        </div>
+
         {message && (
           <div className={`message ${message.toLowerCase().includes('success') ? 'success' : 'error'}`}>
             {message}
           </div>
         )}
 
-        {!isOTPSent ? (
-          <>
-            <div className="input-box">
-              <input
-                type="email"
-                placeholder="Enter your email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                disabled={isLoading}
-              />
-            </div>
+        <div className="input-box">
+          <input
+            type="email"
+            placeholder="Enter your email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            onKeyPress={handleKeyPress}
+            disabled={isLoading}
+          />
+        </div>
 
-            <button
-              className="otp-btn"
-              onClick={handleSendOTP}
-              disabled={isLoading}
-            >
-              {isLoading ? 'Sending...' : 'Send OTP'}
-            </button>
-          </>
-        ) : (
-          <>
-            <div className="input-box">
-              <input
-                type="text"
-                placeholder="Enter 6-digit OTP"
-                value={otp}
-                onChange={(e) => setOtp(e.target.value)}
-                maxLength="6"
-                disabled={isLoading}
-              />
-            </div>
+        <div className="input-box">
+          <input
+            type="password"
+            placeholder="Enter your password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            onKeyPress={handleKeyPress}
+            disabled={isLoading}
+          />
+        </div>
 
-            <button
-              className="otp-btn"
-              onClick={handleVerifyOTP}
-              disabled={isLoading}
-            >
-              {isLoading ? 'Verifying...' : 'Verify OTP'}
-            </button>
-
-            <button
-              className="resend-btn"
-              onClick={handleResendOTP}
-              disabled={isLoading}
-            >
-              Resend OTP
-            </button>
-          </>
-        )}
+        <button
+          className="otp-btn"
+          onClick={handleLogin}
+          disabled={isLoading}
+        >
+          {isLoading ? 'Logging in...' : 'Login'}
+        </button>
 
         <p className="signup-text">
           New Register? <span className="signup-link" onClick={handleCreateAccountClick}>Create Account</span>
         </p>
+
+        <div className="features-hint">
+          <small>✨ After login: Dashboard, Assessments, Profile Management & More!</small>
+        </div>
       </div>
     </div>
   );

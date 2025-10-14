@@ -1,0 +1,1911 @@
+/* src/components/StudentProfile.css */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+.student-profile-container {
+  display: flex;
+  min-height: 100vh;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #f8fafc;
+}
+
+/* Left Sidebar */
+.student-profile-sidebar {
+  width: 280px;
+  background: #1e293b;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  z-index: 1000;
+}
+
+.student-profile-sidebar.collapsed {
+  width: 80px;
+}
+
+.student-profile-sidebar-header {
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #334155;
+}
+
+.student-profile-sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.student-profile-logo-img {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.student-profile-logo-text {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #f1f5f9;
+  letter-spacing: 0.05em;
+}
+
+.student-profile-sidebar-toggle {
+  background: none;
+  border: none;
+  color: #64748b;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.student-profile-sidebar-toggle:hover {
+  background: #334155;
+  color: #f1f5f9;
+}
+
+/* Search Bar in Sidebar */
+.student-profile-search-container {
+  padding: 0 1.5rem 1rem 1.5rem;
+  border-bottom: 1px solid #334155;
+}
+
+.student-profile-search-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.student-profile-search-icon {
+  position: absolute;
+  left: 12px;
+  color: #64748b;
+  z-index: 2;
+}
+
+.student-profile-search-input {
+  width: 100%;
+  padding: 0.75rem 0.75rem 0.75rem 2.5rem;
+  background: #334155;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  color: #f1f5f9;
+  font-size: 0.9rem;
+  outline: none;
+  transition: all 0.2s;
+}
+
+.student-profile-search-input::placeholder {
+  color: #64748b;
+}
+
+.student-profile-search-input:focus {
+  border-color: #4f46e5;
+  background: #1e293b;
+}
+
+/* Sidebar Navigation */
+.student-profile-sidebar-nav {
+  flex: 1;
+  padding: 1rem 0 0 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.student-profile-nav-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1.5rem;
+  background: none;
+  border: none;
+  color: #cbd5e1;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: left;
+}
+
+.student-profile-nav-item:hover {
+  background: #334155;
+  color: #f1f5f9;
+}
+
+/* Active state for My Courses menu item */
+.student-profile-nav-item.active {
+  background: #475569;
+  color: #f1f5f9;
+  font-weight: 500;
+}
+
+.student-profile-nav-icon {
+  min-width: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.student-profile-nav-text {
+  font-weight: 400;
+}
+
+/* Sidebar User Section */
+.student-profile-sidebar-user {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid #334155;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: auto;
+}
+
+.student-profile-user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #8b5cf6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: white;
+}
+
+.student-profile-user-info .student-profile-user-name {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #f1f5f9;
+}
+
+/* Main Content */
+.student-profile-main {
+  flex: 1;
+  margin-left: 280px;
+  overflow-y: auto;
+  min-height: 100vh;
+  transition: margin-left 0.3s ease;
+}
+
+.student-profile-sidebar.collapsed + .student-profile-main {
+  margin-left: 80px;
+}
+
+.student-profile-content {
+  background: #f8fafc;
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+/* Layout */
+.student-profile-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Left Navigation Panel */
+.student-profile-nav-panel {
+  background: #ffffff;
+}
+
+.student-profile-nav-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.student-profile-nav-section {
+  margin-bottom: 1rem;
+}
+
+.student-profile-nav-section:last-child {
+  margin-bottom: 0;
+}
+
+.student-profile-nav-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.75rem 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.student-profile-nav-section-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.student-profile-nav-section-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #10b981;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.student-profile-check-icon {
+  color: white;
+}
+
+.student-profile-uncomplete-icon {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #d1d5db;
+}
+
+.student-profile-uncomplete-icon.small {
+  width: 8px;
+  height: 8px;
+}
+
+.student-profile-nav-section-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.student-profile-expand-icon {
+  color: #6b7280;
+  transform: rotate(0deg);
+  transition: transform 0.2s;
+}
+
+.student-profile-nav-section-header.expanded .student-profile-expand-icon {
+  transform: rotate(180deg);
+}
+
+/* Subsections */
+.student-profile-nav-subsections {
+  margin-left: 2rem;
+  margin-top: 0.5rem;
+}
+
+.student-profile-nav-subsection {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.5rem 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: left;
+}
+
+.student-profile-nav-subsection.active {
+  color: #3b82f6;
+}
+
+.student-profile-nav-subsection.active .student-profile-nav-subsection-title {
+  color: #3b82f6;
+  font-weight: 500;
+}
+
+.student-profile-nav-subsection-icon {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #10b981;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.student-profile-nav-subsection-title {
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+/* Right Form Panel */
+.student-profile-form-panel {
+  background: #ffffff;
+}
+
+.student-profile-form-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.student-profile-form-header {
+  padding: 2rem 2rem 1rem 2rem;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.student-profile-form-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #1e1e2d;
+  margin: 0;
+}
+
+.student-profile-form-content {
+  padding: 2rem;
+}
+
+.student-profile-section {
+  margin-bottom: 2rem;
+}
+
+.student-profile-section-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1e1e2d;
+  margin-bottom: 0.75rem;
+}
+
+.student-profile-section-description {
+  font-size: 0.95rem;
+  color: #6b7280;
+  line-height: 1.5;
+}
+
+/* Form Sections */
+.student-profile-form-section {
+  margin-bottom: 2rem;
+}
+
+.student-profile-field-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #1e1e2d;
+  margin-bottom: 0.5rem;
+}
+
+.student-profile-field-description {
+  font-size: 0.9rem;
+  color: #6b7280;
+  margin-bottom: 1.5rem;
+}
+
+/* Photo Upload */
+.student-profile-photo-upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.student-profile-photo-box {
+  width: 120px;
+  height: 120px;
+  border: 2px dashed #d1d5db;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f9fafb;
+}
+
+.student-profile-photo-placeholder {
+  color: #9ca3af;
+}
+
+.student-profile-photo-preview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.student-profile-file-input {
+  display: none;
+}
+
+.student-profile-upload-btn {
+  background: #8b5cf6;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.student-profile-upload-btn:hover {
+  background: #7c3aed;
+  box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+}
+
+.student-profile-file-note {
+  font-size: 0.8rem;
+  color: #9ca3af;
+  margin: 0;
+}
+
+.student-profile-file-selected {
+  font-size: 0.85rem;
+  color: #10b981;
+  margin: 0;
+}
+
+/* Form Layout */
+.student-profile-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.student-profile-form-group {
+  margin-bottom: 1.5rem;
+}
+
+.student-profile-form-label {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 0.5rem;
+}
+
+.student-profile-form-input {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: #1f2937;
+  background: #ffffff;
+  transition: all 0.2s;
+  outline: none;
+}
+
+.student-profile-form-input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.student-profile-form-input::placeholder {
+  color: #9ca3af;
+}
+
+.student-profile-form-hint {
+  font-size: 0.8rem;
+  color: #9ca3af;
+  margin-top: 0.25rem;
+  margin-bottom: 0;
+}
+
+/* Input with Button */
+.student-profile-input-with-button {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.student-profile-input-with-button .student-profile-form-input {
+  flex: 1;
+}
+
+.student-profile-update-btn {
+  background: #f3f4f6;
+  color: #6b7280;
+  border: 1px solid #d1d5db;
+  padding: 0.875rem 1.25rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.student-profile-update-btn:hover {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+/* Radio Group */
+.student-profile-radio-group {
+  display: flex;
+  gap: 2rem;
+}
+
+.student-profile-radio-option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.student-profile-radio-option input[type="radio"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #3b82f6;
+}
+
+.student-profile-radio-text {
+  font-size: 0.95rem;
+  color: #374151;
+}
+
+/* File Upload */
+.student-profile-file-upload {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Form Actions */
+.student-profile-form-actions {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid #f3f4f6;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.student-profile-save-btn {
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  color: white;
+  border: none;
+  padding: 0.875rem 2rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.student-profile-save-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+}
+
+.student-profile-save-btn svg {
+  transition: transform 0.2s;
+}
+
+.student-profile-save-btn:hover svg {
+  transform: translateX(2px);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .student-profile-main {
+    margin-left: 80px;
+  }
+  
+  .student-profile-sidebar {
+    width: 80px;
+  }
+  
+  .student-profile-logo-text,
+  .student-profile-nav-text {
+    display: none;
+  }
+  
+  .student-profile-search-container {
+    display: none;
+  }
+  
+  .student-profile-layout {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  .student-profile-nav-panel {
+    order: 2;
+  }
+  
+  .student-profile-form-panel {
+    order: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .student-profile-main {
+    margin-left: 0;
+  }
+  
+  .student-profile-sidebar {
+    transform: translateX(-100%);
+  }
+  
+  .student-profile-content {
+    padding: 1rem;
+  }
+  
+  .student-profile-form-content {
+    padding: 1.5rem;
+  }
+  
+  .student-profile-form-header {
+    padding: 1.5rem 1.5rem 1rem 1.5rem;
+  }
+  
+  .student-profile-form-title {
+    font-size: 1.5rem;
+  }
+  
+  .student-profile-form-row {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .student-profile-input-with-button {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .student-profile-radio-group {
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .student-profile-form-title {
+    font-size: 1.25rem;
+  }
+  
+  .student-profile-section-title {
+    font-size: 1.125rem;
+  }
+  
+  .student-profile-field-title {
+    font-size: 1rem;
+  }
+  
+  .student-profile-save-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Custom Scrollbar */
+.student-profile-sidebar-nav::-webkit-scrollbar {
+  width: 4px;
+}
+
+.student-profile-sidebar-nav::-webkit-scrollbar-track {
+  background: #1e293b;
+}
+
+.student-profile-sidebar-nav::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-radius: 2px;
+}
+
+.student-profile-sidebar-nav::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+/* Contact Details Section Styles */
+.contact-details-form-content {
+  padding: 2rem;
+}
+
+.contact-details-section {
+  margin-bottom: 2rem;
+}
+
+.contact-details-section-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 0.75rem;
+}
+
+.contact-details-section-description {
+  font-size: 0.95rem;
+  color: #6b7280;
+  line-height: 1.5;
+}
+
+/* Contact Details Form Groups */
+.contact-details-form-group {
+  margin-bottom: 1.5rem;
+}
+
+.contact-details-form-label {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #111827;
+  margin-bottom: 0.5rem;
+}
+
+.contact-details-form-input {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: #1f2937;
+  background: #ffffff;
+  transition: all 0.2s;
+  outline: none;
+}
+
+.contact-details-form-input:focus {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+.contact-details-form-input::placeholder {
+  color: #9ca3af;
+}
+
+/* Input with Button */
+.contact-details-input-with-button {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.contact-details-input-with-button .contact-details-form-input {
+  flex: 1;
+}
+
+.contact-details-update-btn {
+  background: #ffffff;
+  color: #4f46e5;
+  border: 1px solid #4f46e5;
+  padding: 0.875rem 1.25rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.contact-details-update-btn:hover {
+  background: #4f46e5;
+  color: white;
+  box-shadow: 0 2px 4px rgba(79, 70, 229, 0.2);
+}
+
+/* Radio Group */
+.contact-details-radio-group {
+  display: flex;
+  gap: 2rem;
+  margin-top: 0.5rem;
+}
+
+.contact-details-radio-option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.contact-details-radio-option input[type="radio"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #4f46e5;
+}
+
+.contact-details-radio-text {
+  font-size: 0.95rem;
+  color: #374151;
+}
+
+/* Checkbox Group */
+.contact-details-checkbox-group {
+  margin-top: 0.5rem;
+}
+
+.contact-details-checkbox-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.contact-details-checkbox-option input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #4f46e5;
+  margin-top: 0.1rem;
+  flex-shrink: 0;
+}
+
+.contact-details-checkbox-text {
+  font-size: 0.95rem;
+  color: #374151;
+  line-height: 1.4;
+}
+
+/* Form Actions */
+.contact-details-form-actions {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid #f3f4f6;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.contact-details-save-btn {
+  background: #111111;
+  color: white;
+  border: none;
+  padding: 0.875rem 2rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 2px 4px rgba(17, 17, 17, 0.1);
+}
+
+.contact-details-save-btn:hover {
+  background: #1f2937;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(17, 17, 17, 0.2);
+}
+
+.contact-details-save-btn svg {
+  transition: transform 0.2s;
+}
+
+.contact-details-save-btn:hover svg {
+  transform: translateX(2px);
+}
+
+/* Responsive Design for Contact Details */
+@media (max-width: 768px) {
+  .contact-details-input-with-button {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .contact-details-radio-group {
+    gap: 1rem;
+  }
+  
+  .contact-details-save-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-details-form-content {
+    padding: 1.5rem;
+  }
+  
+  .contact-details-section-title {
+    font-size: 1.125rem;
+  }
+}
+/* Current Address Section Styles */
+.current-address-form-content {
+  padding: 2rem;
+}
+
+.current-address-section {
+  margin-bottom: 2rem;
+}
+
+.current-address-section-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: #111827;
+  margin-bottom: 0.75rem;
+}
+
+.current-address-section-description {
+  font-size: 0.95rem;
+  color: #6b7280;
+  line-height: 1.5;
+}
+
+/* Current Address Form Groups */
+.current-address-form-group {
+  margin-bottom: 1.5rem;
+}
+
+.current-address-form-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 0.5rem;
+}
+
+.current-address-form-input {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: #1f2937;
+  background: #ffffff;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.current-address-form-input:focus {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+.current-address-form-input:hover {
+  border-color: #d1d5db;
+}
+
+.current-address-form-input::placeholder {
+  color: #9ca3af;
+}
+
+/* Current Address Form Row (Two-column layout) */
+.current-address-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Form Actions */
+.current-address-form-actions {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid #f3f4f6;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.current-address-save-btn {
+  background-color: #111111;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.6rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 2px 4px rgba(17, 17, 17, 0.1);
+}
+
+.current-address-save-btn:hover {
+  background-color: #000000;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(17, 17, 17, 0.2);
+}
+
+.current-address-save-btn svg {
+  transition: transform 0.2s;
+}
+
+.current-address-save-btn:hover svg {
+  transform: translateX(2px);
+}
+
+/* Responsive Design for Current Address */
+@media (max-width: 768px) {
+  .current-address-form-row {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .current-address-save-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .current-address-form-content {
+    padding: 1.5rem;
+  }
+  
+  .current-address-section-title {
+    font-size: 1rem;
+  }
+  
+  .current-address-form-input {
+    padding: 0.625rem;
+  }
+  
+  .current-address-save-btn {
+    padding: 0.75rem 1.25rem;
+    font-size: 0.9rem;
+  }
+}
+
+/* Focus states and accessibility */
+.current-address-form-input:focus-visible {
+  outline: 2px solid #4f46e5;
+  outline-offset: 2px;
+}
+
+.current-address-save-btn:focus-visible {
+  outline: 2px solid #4f46e5;
+  outline-offset: 2px;
+}
+
+/* Smooth transitions for all form elements */
+.current-address-form-input,
+.current-address-save-btn {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Enhanced hover states */
+.current-address-form-group:hover .current-address-form-label {
+  color: #111827;
+}
+
+/* Form validation styles (optional) */
+.current-address-form-input.error {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+.current-address-form-input.success {
+  border-color: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+}
+/* Current Expertise Section Styles */
+.current-expertise-form-content {
+  padding: 2rem;
+}
+
+.current-expertise-section {
+  margin-bottom: 2.5rem;
+}
+
+.current-expertise-section-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 0.5rem;
+}
+
+/* Current Expertise Form Groups */
+.current-expertise-form-group {
+  margin-bottom: 2rem;
+}
+
+.current-expertise-form-label {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 0.75rem;
+}
+
+.current-expertise-form-input {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 1rem;
+  color: #1f2937;
+  background: #ffffff;
+  transition: all 0.2s ease;
+  outline: none;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.current-expertise-form-input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.current-expertise-form-input:hover {
+  border-color: #9ca3af;
+}
+
+.current-expertise-form-input::placeholder {
+  color: #9ca3af;
+  font-style: normal;
+}
+
+/* Radio Group for Current Expertise */
+.current-expertise-radio-group {
+  display: flex;
+  gap: 2rem;
+  margin-top: 0.5rem;
+}
+
+.current-expertise-radio-option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.current-expertise-radio-option input[type="radio"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #3b82f6;
+  cursor: pointer;
+}
+
+.current-expertise-radio-text {
+  font-size: 1rem;
+  color: #374151;
+  font-weight: 400;
+}
+
+/* Form Actions for Current Expertise */
+.current-expertise-form-actions {
+  margin-top: 3rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.current-expertise-save-btn {
+  background-color: #000000;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.current-expertise-save-btn:hover {
+  background-color: #1f2937;
+  transform: translateY(-1px);
+}
+
+.current-expertise-save-btn:active {
+  transform: translateY(0);
+}
+
+/* Responsive Design for Current Expertise */
+@media (max-width: 768px) {
+  .current-expertise-radio-group {
+    gap: 1.5rem;
+  }
+  
+  .current-expertise-save-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .current-expertise-form-content {
+    padding: 1.5rem;
+  }
+  
+  .current-expertise-section-title {
+    font-size: 1.125rem;
+  }
+  
+  .current-expertise-form-label {
+    font-size: 0.9rem;
+  }
+  
+  .current-expertise-form-input {
+    padding: 0.75rem;
+    font-size: 0.9rem;
+  }
+  
+  .current-expertise-save-btn {
+    padding: 0.75rem 1.25rem;
+    font-size: 0.9rem;
+  }
+}
+
+/* Focus states and accessibility */
+.current-expertise-form-input:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+.current-expertise-save-btn:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* Enhanced form field states */
+.current-expertise-form-group:hover .current-expertise-form-label {
+  color: #1f2937;
+}
+
+/* Generous spacing for clarity */
+.current-expertise-form-group + .current-expertise-form-group {
+  margin-top: 2rem;
+}
+/* Your Preference Section Styles */
+.your-preference-form-content {
+  padding: 2rem;
+}
+
+.your-preference-section {
+  margin-bottom: 2rem;
+}
+
+.your-preference-section-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 0.5rem;
+}
+
+/* Your Preference Form Groups */
+.your-preference-form-group {
+  margin-bottom: 1.75rem;
+}
+
+.your-preference-form-label {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 0.75rem;
+}
+
+.your-preference-form-input {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 1rem;
+  color: #1f2937;
+  background: #ffffff;
+  transition: all 0.2s ease;
+  outline: none;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.your-preference-form-input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.your-preference-form-input:hover {
+  border-color: #9ca3af;
+}
+
+.your-preference-form-input::placeholder {
+  color: #9ca3af;
+  font-style: italic;
+}
+
+/* Form Actions for Your Preference */
+.your-preference-form-actions {
+  margin-top: 2.5rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.your-preference-save-btn {
+  background-color: #000000;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.your-preference-save-btn:hover {
+  background-color: #1f2937;
+  transform: translateY(-1px);
+}
+
+.your-preference-save-btn:active {
+  transform: translateY(0);
+}
+
+/* Container styling for soft shadow */
+.student-profile-form-card {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  border-radius: 12px;
+}
+
+/* Responsive Design for Your Preference */
+@media (max-width: 768px) {
+  .your-preference-save-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .your-preference-form-content {
+    padding: 1.5rem;
+  }
+  
+  .your-preference-section-title {
+    font-size: 1.125rem;
+  }
+  
+  .your-preference-form-label {
+    font-size: 0.9rem;
+  }
+  
+  .your-preference-form-input {
+    padding: 0.75rem;
+    font-size: 0.9rem;
+  }
+  
+  .your-preference-save-btn {
+    padding: 0.75rem 1.25rem;
+    font-size: 0.9rem;
+  }
+}
+
+/* Focus states and accessibility */
+.your-preference-form-input:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+.your-preference-save-btn:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* Enhanced form field states */
+.your-preference-form-group:hover .your-preference-form-label {
+  color: #1f2937;
+}
+
+/* Consistent vertical spacing */
+.your-preference-form-group + .your-preference-form-group {
+  margin-top: 1.75rem;
+}
+
+/* Professional container shadow */
+.your-preference-form-content {
+  background: #ffffff;
+  border-radius: 12px;
+}
+/* Academic Background Section Styles */
+.academic-background-form-content {
+  padding: 2rem;
+}
+
+.academic-background-section {
+  margin-bottom: 2rem;
+}
+
+.academic-background-section-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 0.75rem;
+}
+
+.academic-background-section-description {
+  font-size: 0.95rem;
+  color: #6b7280;
+  line-height: 1.5;
+  margin-bottom: 2rem;
+}
+
+/* Academic Background Form Groups */
+.academic-background-form-group {
+  margin-bottom: 1.5rem;
+}
+
+.academic-background-form-label {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 0.5rem;
+}
+
+.academic-background-form-input {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: #1f2937;
+  background: #ffffff;
+  transition: all 0.2s ease;
+  outline: none;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.academic-background-form-input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.academic-background-form-input:hover {
+  border-color: #9ca3af;
+}
+
+.academic-background-form-input::placeholder {
+  color: #9ca3af;
+}
+
+/* Two-column layout for form rows */
+.academic-background-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Form Actions */
+.academic-background-form-actions {
+  margin-top: 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.academic-background-add-btn {
+  background: #8b5cf6;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.academic-background-add-btn:hover {
+  background: #7c3aed;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+}
+
+.academic-background-save-btn {
+  background-color: #000000;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.academic-background-save-btn:hover {
+  background-color: #1f2937;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Education List Display */
+.academic-background-list {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+.academic-background-list-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 1rem;
+}
+
+.academic-background-list-item {
+  background: #f9fafb;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 0.75rem;
+  border: 1px solid #e5e7eb;
+  font-size: 0.9rem;
+  color: #374151;
+}
+
+/* Responsive Design for Academic Background */
+@media (max-width: 768px) {
+  .academic-background-form-row {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .academic-background-form-actions {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: stretch;
+  }
+  
+  .academic-background-add-btn,
+  .academic-background-save-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .academic-background-form-content {
+    padding: 1.5rem;
+  }
+  
+  .academic-background-section-title {
+    font-size: 1.125rem;
+  }
+  
+  .academic-background-form-input {
+    padding: 0.75rem;
+    font-size: 0.9rem;
+  }
+}
+
+/* Focus states and accessibility */
+.academic-background-form-input:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+.academic-background-add-btn:focus-visible,
+.academic-background-save-btn:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* Enhanced form field states */
+.academic-background-form-group:hover .academic-background-form-label {
+  color: #1f2937;
+}
+
+/* Container styling to match design */
+.student-profile-form-card {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+/* Employment History Section Styles */
+.employment-history-form-content {
+  padding: 2rem;
+}
+
+.employment-history-section {
+  margin-bottom: 2rem;
+}
+
+.employment-history-section-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 0.75rem;
+}
+
+.employment-history-section-description {
+  font-size: 0.95rem;
+  color: #6b7280;
+  line-height: 1.5;
+  margin-bottom: 2rem;
+}
+
+/* Employment History Form Card */
+.employment-history-form-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.employment-history-form-card-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 1.5rem;
+}
+
+/* Employment History Form Groups */
+.employment-history-form-group {
+  margin-bottom: 1.5rem;
+}
+
+.employment-history-form-label {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 0.5rem;
+}
+
+.employment-history-form-input {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: #1f2937;
+  background: #ffffff;
+  transition: all 0.2s ease;
+  outline: none;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.employment-history-form-input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.employment-history-form-input:hover {
+  border-color: #9ca3af;
+}
+
+.employment-history-form-input::placeholder {
+  color: #9ca3af;
+}
+
+/* Date Input Specific Styling */
+.employment-history-date-input {
+  color: #6b7280;
+}
+
+.employment-history-date-input:focus {
+  color: #1f2937;
+}
+
+/* Textarea Styling */
+.employment-history-form-textarea {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: #1f2937;
+  background: #ffffff;
+  transition: all 0.2s ease;
+  outline: none;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  resize: vertical;
+  min-height: 100px;
+}
+
+.employment-history-form-textarea:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.employment-history-form-textarea:hover {
+  border-color: #9ca3af;
+}
+
+.employment-history-form-textarea::placeholder {
+  color: #9ca3af;
+}
+
+/* Two-column layout for form rows */
+.employment-history-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Form Card Actions */
+.employment-history-form-card-actions {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.employment-history-add-btn {
+  background: #8b5cf6;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.employment-history-add-btn:hover {
+  background: #7c3aed;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+}
+
+/* Main Form Actions */
+.employment-history-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 2rem;
+}
+
+.employment-history-save-btn {
+  background-color: #000000;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.employment-history-save-btn:hover {
+  background-color: #1f2937;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Employment List Display */
+.employment-history-list {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+.employment-history-list-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 1rem;
+}
+
+.employment-history-list-item {
+  background: #f9fafb;
+  padding: 1.5rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  border: 1px solid #e5e7eb;
+}
+
+.employment-history-list-header {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 0.5rem;
+}
+
+.employment-history-list-dates {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin-bottom: 0.75rem;
+}
+
+.employment-history-list-description {
+  font-size: 0.9rem;
+  color: #374151;
+  line-height: 1.5;
+}
+
+/* Responsive Design for Employment History */
+@media (max-width: 768px) {
+  .employment-history-form-row {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .employment-history-form-card-actions,
+  .employment-history-form-actions {
+    justify-content: center;
+  }
+  
+  .employment-history-add-btn,
+  .employment-history-save-btn {
+    width: 100%;
+    max-width: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  .employment-history-form-content {
+    padding: 1.5rem;
+  }
+  
+  .employment-history-form-card {
+    padding: 1.25rem;
+  }
+  
+  .employment-history-section-title {
+    font-size: 1.125rem;
+  }
+  
+  .employment-history-form-input,
+  .employment-history-form-textarea {
+    padding: 0.75rem;
+    font-size: 0.9rem;
+  }
+}
+
+/* Focus states and accessibility */
+.employment-history-form-input:focus-visible,
+.employment-history-form-textarea:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+.employment-history-add-btn:focus-visible,
+.employment-history-save-btn:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* Enhanced form field states */
+.employment-history-form-group:hover .employment-history-form-label {
+  color: #1f2937;
+}
+
+/* Form container consistency */
+.employment-history-form-card {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+/* Date input webkit styling */
+.employment-history-date-input::-webkit-calendar-picker-indicator {
+  opacity: 0.6;
+  cursor: pointer;
+}
+
+.employment-history-date-input::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
